@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160f28">
+  <meta name="description" content="رحلة عيد ميلاد سينمائية صُممت خصيصًا لياسمين.">
+  <title>Yasmin — عالم عيد ميلادك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Serif+Display&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/intro.js"></script>
+  <script defer src="js/cake.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/birthday.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="stars-canvas" class="stars-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="العودة للبداية"><span class="brand-mark">Y</span><span>YASMIN<span class="brand-dot">.</span></span></a>
+    <div class="top-actions">
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="تشغيل أو إيقاف الصوت" title="الصوت"><span id="sound-icon">♫</span></button>
+      <button class="text-button" id="replay-intro" type="button">إعادة البداية ↺</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- المقدمة السينمائية: تُدار مراحلها من intro.js -->
+    <section class="intro-screen" id="intro-screen" aria-label="مقدمة عيد الميلاد">
+      <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
+      <div class="intro-sparkle" aria-hidden="true">✦</div>
+      <div class="intro-content">
+        <div class="intro-y" id="intro-y">Y</div>
+        <div class="intro-name" id="intro-name" aria-label="Yasmin"><span>Y</span><span>A</span><span>S</span><span>M</span><span>I</span><span>N</span></div>
+        <p class="intro-greeting" id="intro-greeting">كل سنة وإنتي طيبة يا أجمل ما في الحياة يا <strong>ياسمين</strong> <span>♥</span></p>
+        <p class="intro-subtitle" id="intro-subtitle">النهارده يوم مميز، لأنه يوم ميلاد ياسمين</p>
+      </div>
+      <div class="intro-bottom"><span class="tiny-star">✧</span><span>A LITTLE UNIVERSE, JUST FOR YOU</span><span class="tiny-star">✧</span></div>
+      <button class="skip-button" id="skip-intro" type="button">تخطي المقدمة <span>↗</span></button>
+    </section>
+
+    <!-- عالم الاحتفال -->
+    <section class="celebration scene-section" id="home" aria-label="عالم ياسمين">
+      <div class="moon"></div><div class="distant-hills hills-back"></div><div class="distant-hills hills-front"></div>
+      <div class="floating-butterflies" aria-hidden="true"><span>✧</span><span>🦋</span><span>✦</span><span>🦋</span><span>✧</span></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> THIS MOMENT IS YOURS <span></span></p>
+        <h1>عالم <em>ياسمين</em></h1>
+        <p class="hero-subtitle">الليلة دي معمولة علشانك إنتي</p>
+        <div class="hero-divider"><span>✦</span></div>
+      </div>
+      <div class="hero-cake-wrap reveal" id="cake-stage">
+        <div class="cake-aura"></div>
+        <div class="cake-platform"><div class="platform-ring"></div><div class="platform-top"></div></div>
+        <div class="cake-3d" id="cake-3d" aria-label="تورتة عيد ميلاد ياسمين">
+          <div class="cake-layer cake-bottom"><div class="icing-drip"></div><span class="berry berry-one">●</span><span class="berry berry-two">●</span><span class="berry berry-three">●</span></div>
+          <div class="cake-layer cake-middle"><div class="icing-drip"></div><span class="cake-flower flower-one">✿</span><span class="cake-flower flower-two">✿</span></div>
+          <div class="cake-layer cake-top"><div class="icing-top"></div><span class="top-berry">♥</span></div>
+          <div class="cake-plaque">Yasmin</div>
+          <div class="candles" id="candles">
+            <div class="candle candle-left"><span class="flame"></span></div>
+            <div class="candle candle-center"><span class="flame"></span></div>
+            <div class="candle candle-right"><span class="flame"></span></div>
+          </div>
+        </div>
+        <div class="cake-caption"><span>HAPPY</span><span class="caption-script">Birthday Yasmin</span></div>
+      </div>
+      <div class="hero-controls reveal"><p>لحظة حلوة… اتمنى أمنية ✨</p><button class="primary-button" id="blow-candles" type="button"><span>اطفي الشموع</span><span class="button-icon">✧</span></button><button class="quiet-button" id="reignite-candles" type="button">ولّعي الشموع تاني</button></div>
+      <div class="scroll-hint" aria-hidden="true"><span></span> انزلي للمفاجآت</div>
+    </section>
+
+    <section class="wish-section scene-section" id="wish">
+      <div class="section-kicker reveal">A WISH FOR YOU</div>
+      <div class="wish-layout">
+        <div class="wish-copy reveal"><span class="big-star">✦</span><h2>أمنيّة صغيرة،<br><em>وفرحة كبيرة</em></h2><p>يا رب سنتك الجديدة تكون مليانة فرحة ونجاح وراحة بال، وكل حاجة حلوة نفسك فيها تلاقي طريقها ليكي.</p><div class="wish-signature">بكل الأمنيات الحلوة <span>♡</span></div></div>
+        <div class="wish-orb reveal"><div class="orb-halo"></div><div class="orb-core">Y</div><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><span class="orb-star star-a">✧</span><span class="orb-star star-b">✦</span><span class="orb-star star-c">✧</span></div>
+      </div>
+    </section>
+
+    <section class="fireworks-section scene-section" id="sky">
+      <div class="sky-backdrop"></div>
+      <div class="fireworks-copy reveal"><div class="section-kicker">YOUR NIGHT TO SHINE</div><h2>السماء كلها<br><em>بتحتفل بيكي</em></h2><p>كل نجمة هنا أمنية حلوة ليكي.</p><button class="outline-button" id="more-fireworks" type="button">خلّي السما تنوّر ✨</button></div>
+      <div class="sky-name" aria-hidden="true">YASMIN</div>
+    </section>
+
+    <section class="gift-section scene-section" id="gift">
+      <div class="section-heading reveal"><div class="section-kicker">A LITTLE SURPRISE</div><h2>في مفاجأة صغيرة <em>مستنياكي</em></h2><p>افتحي الهدية وشوفي الكلام اللي معمول علشانك.</p></div>
+      <div class="gift-scene reveal">
+        <div class="gift-glow"></div>
+        <div class="gift-box" id="gift-box" aria-label="صندوق هدية مغلق"><div class="gift-lid"><div class="gift-bow"></div></div><div class="gift-body"><span class="gift-ribbon-vertical"></span><span class="gift-ribbon-horizontal"></span><span class="gift-heart">♥</span></div></div>
+        <div class="gift-particles" aria-hidden="true">✦　✧　✦</div>
+      </div>
+      <button class="primary-button gift-open-button" id="open-gift" type="button"><span>افتحي هديتك</span><span class="button-icon">♡</span></button>
+      <div class="letter-modal" id="letter-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+        <div class="letter-backdrop" data-close-letter></div><div class="letter-card"><button class="modal-close" id="close-letter" type="button" aria-label="إغلاق الرسالة">×</button><div class="letter-flower">✿</div><p class="section-kicker">A NOTE FOR YOU</p><h3 id="letter-title">إلى ياسمين،</h3><p class="letter-message" id="letter-message"></p><div class="letter-sign">كل سنة وإنتي طيبة <span>♥</span></div><div class="letter-bottom-stars">✧　✦　✧</div></div>
+      </div>
+    </section>
+
+    <section class="gallery-section scene-section" id="memories">
+      <div class="section-heading reveal"><div class="section-kicker">LITTLE BEAUTIFUL THINGS</div><h2>لحظات حلوة <em>تستاهل تتعاش</em></h2><p>صور وألوان وذكريات صغيرة بتخلّي اليوم أجمل.</p></div>
+      <div class="gallery-grid" id="gallery-grid">
+        <button class="photo-card photo-tall reveal" type="button" data-image-index="0"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="زهور وردية في ضوء ناعم" loading="lazy"><span class="photo-caption">Little joys <i>✧</i></span></button>
+        <button class="photo-card photo-wide reveal" type="button" data-image-index="1"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=85" alt="زينة احتفالية وألوان مبهجة" loading="lazy"><span class="photo-caption">A day to remember <i>✧</i></span></button>
+        <button class="photo-card photo-small reveal" type="button" data-image-index="2"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85" alt="بالونات احتفالية" loading="lazy"><span class="photo-caption">Make a wish <i>✧</i></span></button>
+      </div>
+      <p class="gallery-note">الصور هنا زخرفية عامة، وتقدري تستبدليها بصورك الخاصة من ملف الإعدادات.</p>
+      <div class="image-modal" id="image-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عرض الصورة"><div class="image-modal-backdrop" data-close-image></div><button class="modal-close image-close" id="close-image" type="button" aria-label="إغلاق الصورة">×</button><img id="modal-image" src="" alt="صورة مكبرة"><p id="modal-caption"></p></div>
+    </section>
+
+    <section class="messages-section scene-section" id="messages">
+      <div class="messages-decoration" aria-hidden="true">Y</div>
+      <div class="messages-content"><div class="section-kicker reveal">WORDS FROM THE HEART</div><h2 class="reveal">كلام حلو <em>لياسمين</em></h2>
+        <div class="message-card reveal" aria-live="polite"><span class="message-star">✦</span><p id="message-text">كل سنة وإنتي منورة الدنيا بحضورك.</p><span class="message-heart">♡</span></div>
+        <div class="message-controls"><button class="round-control" id="previous-message" type="button" aria-label="الرسالة السابقة">←</button><div class="message-dots" id="message-dots" aria-label="اختيار الرسالة"></div><button class="round-control" id="next-message" type="button" aria-label="الرسالة التالية">→</button></div>
+      </div>
+    </section>
+
+    <section class="finale-section scene-section" id="finale">
+      <div class="finale-glow"></div><div class="finale-stars" aria-hidden="true">✧　✦　　 ✧　　　✦　✧</div>
+      <p class="section-kicker reveal">MADE WITH A LITTLE MAGIC</p><div class="finale-y reveal">Y</div><h2 class="reveal">كل سنة وإنتي <em>أجمل حكاية</em></h2><p class="finale-text reveal">عيد ميلاد سعيد يا ياسمين، وسنة جديدة شبه قلبك… جميلة ومليانة نور. ♥</p>
+      <button class="outline-button replay-final" id="replay-all" type="button">نعيش اللحظة من الأول ↺</button>
+      <footer>FOR YASMIN, WITH LOVE <span>✦</span></footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
